@@ -1,0 +1,19 @@
+{
+  "name": "undertale-resonance-of-judgement",
+  "version": "1.0.0",
+  "description": "UNDERTALE: RESONANCE OF JUDGEMENT — First-Person Sans POV Battle Sandbox, Touch-First Box Pattern Studio, Pattern-Memorizing Frisk->Chara AI, 0.0001 HP Last Breath & 2D Overworld Hub with 8 Living AU Doors.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

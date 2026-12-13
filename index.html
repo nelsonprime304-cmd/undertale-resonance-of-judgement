@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="UNDERTALE: RESONANCE OF JUDGEMENT — Batalla de Sans en Primera Persona Touch-First, Estudio Táctico de Patrones, IA Adaptativa FriskMind, Último Aliento 0.0001 HP y Hub 2D con 8 Puertas Pixel Art de AUs."
+    />
+    <meta name="theme-color" content="#050507" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23050507'/%3E%3Crect x='3' y='4' width='4' height='3' fill='%233ee6ff'/%3E%3Crect x='9' y='4' width='4' height='3' fill='%233ee6ff'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%233ee6ff'/%3E%3Crect x='4' y='10' width='8' height='2' fill='%233ee6ff'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23ffd54a'/%3E%3C/svg%3E"
+    />
+    <title>UNDERTALE: RESONANCE OF JUDGEMENT — First-Person Sans POV &amp; Multiverse Sandbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <main id="app-shell" aria-label="UNDERTALE: RESONANCE OF JUDGEMENT">
+      <!-- Landscape Enforcement Overlay for Mobile/Tablet -->
+      <aside id="portrait-lock-overlay" role="dialog" aria-label="Gira tu dispositivo a horizontal">
+        <div class="ut-frame portrait-card">
+          <div class="rotate-glyph" aria-hidden="true">&#x21BB; 16:9</div>
+          <p class="sans-quote">* oye, colega. gira tu dispositivo en horizontal.</p>
+          <p class="portrait-sub">
+            el último corredor, mis manos y el estudio táctico están diseñados en formato panorámico 16:9.
+          </p>
+          <div class="portrait-actions">
+            <button id="btn-enter-landscape-fullscreen" type="button" class="ut-btn ut-btn-gold">
+              PANTALLA COMPLETA HORIZONTAL
+            </button>
+            <button id="btn-dismiss-portrait" type="button" class="ut-btn ut-btn-ghost">
+              CONTINUAR ASÍ
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 16:9 Native Pixel Stage (640x360 integer-crisp buffer) -->
+      <section id="stage-viewport">
+        <canvas id="game-canvas" width="640" height="360"></canvas>
+
+        <!-- Dynamic Diegetic Touch & Tactical HUD injected/managed by UI controllers -->
+        <div id="hud-layer"></div>
+
+        <!-- Modal / Studio / Door Diorama Layer -->
+        <div id="modal-layer">
+          <!-- Title Screen Overlay -->
+          <section id="title-overlay" class="modal-backdrop active">
+            <div class="title-layout">
+              <header class="title-header">
+                <p class="timeline-tag">INSTANCIA PRINCIPAL // LÍNEA TEMPORAL #000</p>
+                <h1 id="game-main-title">UNDERTALE: RESONANCE OF JUDGEMENT</h1>
+                <p class="title-subtitle">
+                  * hace un día precioso afuera... pero el vidrio del corredor ya no vuelve a su sitio.
+                </p>
+              </header>
+
+              <nav class="title-menu" aria-label="Modos principales">
+                <button id="btn-start-hub" type="button" class="ut-btn ut-btn-gold ut-btn-large">
+                  <span class="btn-icon">&#9733;</span>
+                  <span class="btn-copy">
+                    <strong>HISTORIA 2D: CORREDOR &amp; TALLER</strong>
+                    <small>Camina como Sans, usa Atajos, inspecciona la Máquina y las 8 Puertas AU</small>
+                  </span>
+                </button>
+
+                <button id="btn-start-judgement" type="button" class="ut-btn ut-btn-cyan ut-btn-large">
+                  <span class="btn-icon">&#9672;</span>
+                  <span class="btn-copy">
+                    <strong>JUICIO DIRECTO (POV 1RA PERSONA)</strong>
+                    <small>Duelo inmediato por Resets contra Frisk adaptativo hasta el Último Aliento</small>
+                  </span>
+                </button>
+
+                <div class="title-menu-row">
+                  <button id="btn-open-studio-title" type="button" class="ut-btn">
+                    ESTUDIO DE CAJA
+                  </button>
+                  <button id="btn-open-sandbox-title" type="button" class="ut-btn">
+                    SANDBOX LIBRE
+                  </button>
+                  <button id="btn-open-doors-title" type="button" class="ut-btn">
+                    8 PUERTAS AU
+                  </button>
+                </div>
+              </nav>
+
+              <footer class="title-footer">
+                <span id="save-summary-pill">RESETS: 0 // TENSIÓN TEMPORAL: 0%</span>
+                <div class="title-quick-toggles">
+                  <button id="btn-toggle-palette-title" type="button" class="ut-chip">
+                    ARTE: CORREDOR DORADO
+                  </button>
+                  <button id="btn-toggle-audio-title" type="button" class="ut-chip">
+                    AUDIO: ON
+                  </button>
+                  <button id="btn-fullscreen-title" type="button" class="ut-chip">
+                    PANTALLA COMPLETA
+                  </button>
+                </div>
+              </footer>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
